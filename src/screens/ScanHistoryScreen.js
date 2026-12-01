@@ -55,7 +55,7 @@ export default function ScanHistoryScreen({ navigation, route }) {
       <View style={[ui.headerRow, styles.header]}>
         <IconButton name="back" label="Back to scanner" onPress={() => navigation.goBack()} />
         <Text style={ui.screenTitle}>Scan history</Text>
-        <IconButton name="sync" label="Refresh scan history" onPress={reload} disabled={loading} />
+        <IconButton name="refresh" label="Refresh scan history" onPress={reload} disabled={loading} />
       </View>
       <View style={styles.filters}>
         <TextInput accessibilityLabel="Search scans" placeholder="Name or student number" placeholderTextColor={colors.muted} style={styles.search} value={query} onChangeText={setQuery} autoCorrect={false} returnKeyType="search" />

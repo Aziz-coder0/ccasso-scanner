@@ -1,6 +1,12 @@
-# CCASSO Scanner 2.3
+# CCASSO Scanner 2.3.1
 
 Expo/React Native scanner for UniOrg attendance, membership cards, and Enrollment Fee receipts.
+
+## What changed in 2.3.1
+
+- Resized and centered the CCASSO launcher seal inside Android's adaptive icon safe area.
+- Preserved the logo's white lettering and center.
+- Standardized app controls on Lucide icons, including camera, flashlight, membership card, receipts, refresh, sync, and export.
 
 ## What changed in 2.3
 
@@ -231,4 +237,4 @@ cannot undo attendance already accepted by UniOrg.
 The original CCASSO Scanner source code is licensed under the
 [MIT License](LICENSE). The CCASSO name, logos, and branded artwork are reserved
 by their respective owners. Third-party components follow their own licenses.
-See the [Lineicons attribution](LINEICONS_NOTICE.md).
+See the [Lucide attribution](LUCIDE_NOTICE.md).

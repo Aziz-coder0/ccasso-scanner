@@ -49,7 +49,7 @@ export default function SessionTotalsScreen({ navigation, route }) {
       <View style={[ui.headerRow, styles.header]}>
         <IconButton name="back" label="Back" onPress={() => navigation.goBack()} />
         <Text style={ui.screenTitle}>Live session totals</Text>
-        <IconButton name="sync" label="Refresh session totals" onPress={refresh} disabled={loading} />
+        <IconButton name="refresh" label="Refresh session totals" onPress={refresh} disabled={loading} />
       </View>
       <ScrollView contentContainerStyle={styles.body} refreshControl={<RefreshControl refreshing={loading} onRefresh={refresh} tintColor={colors.blue} colors={[colors.blue]} />}>
         <Text style={ui.heading}>{session.title || session.session_name || `Session #${session.id}`}</Text>

@@ -9,8 +9,8 @@ import { pendingCount } from "../db/queue";
 
 const MODES = [
   { id: "attendance", title: "Attendance", icon: "calendar", label: "ONLINE + OFFLINE", description: "Record student attendance for an open session.", action: "Choose a session", color: colors.blue, soft: colors.blueSoft },
-  { id: "membership", title: "Membership", icon: "shield", label: "LIVE VERIFICATION", description: "Check the member's identity, academic year and current validity.", action: "Verify membership", color: "#a85800", soft: colors.amberSoft },
-  { id: "enrollment", title: "Enrollment fee", icon: "file", label: "LIVE VERIFICATION", description: "Validate a receipt and confirm full payment for the selected academic year.", action: "Verify enrollment fee", color: "#1552a8", soft: "#e9f0ff" },
+  { id: "membership", title: "Membership", icon: "member", label: "LIVE VERIFICATION", description: "Check the member's identity, academic year and current validity.", action: "Verify membership", color: "#a85800", soft: colors.amberSoft },
+  { id: "enrollment", title: "Enrollment fee", icon: "receipt", label: "LIVE VERIFICATION", description: "Validate a receipt and confirm full payment for the selected academic year.", action: "Verify enrollment fee", color: "#1552a8", soft: "#e9f0ff" },
 ];
 
 function networkStatus(state) {

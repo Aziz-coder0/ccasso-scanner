@@ -131,7 +131,7 @@ export default function SessionsScreen({ navigation }) {
       <View style={styles.sectionRow}>
         <Text style={styles.sectionTitle}>{online ? "Open sessions" : "Saved session"}</Text>
         <TouchableOpacity accessibilityRole="button" accessibilityLabel="Refresh sessions" onPress={load} disabled={loading} style={styles.refresh}>
-          {loading ? <ActivityIndicator size="small" color={colors.blue} /> : <Icon name="sync" size={16} color={colors.blue} />}
+          {loading ? <ActivityIndicator size="small" color={colors.blue} /> : <Icon name="refresh" size={16} color={colors.blue} />}
           <Text style={styles.refreshText}>Refresh</Text>
         </TouchableOpacity>
       </View>
@@ -147,7 +147,7 @@ export default function SessionsScreen({ navigation }) {
           renderItem={({ item, index }) => {
             const details = (
               <View style={styles.cardRow}>
-                <View style={[styles.calendar, index === 0 && styles.calendarPrimary]}><Icon name="calendar" size={25} color={colors.blue} filled /></View>
+                <View style={[styles.calendar, index === 0 && styles.calendarPrimary]}><Icon name="calendar" size={25} color={colors.blue} /></View>
                 <View style={styles.cardCopy}>
                   <View style={styles.cardTitleRow}>
                     <Text style={styles.cardTitle} numberOfLines={2}>{item.title || item.session_name || `Session #${item.id}`}</Text>

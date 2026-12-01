@@ -102,10 +102,10 @@ export default function ReadinessScreen({ navigation }) {
             <CameraView style={styles.camera} facing="back" onCameraReady={() => setCameraReady(true)} onMountError={() => setCameraError("The rear camera could not start.")} />
           </View>
         )}
-        <Button secondary label={preview && !cameraError ? "Close preview" : "Test camera"} icon="scan" onPress={preview && !cameraError ? () => setPreview(false) : testCamera} />
+        <Button secondary label={preview && !cameraError ? "Close preview" : "Test camera"} icon={preview && !cameraError ? "close" : "camera"} onPress={preview && !cameraError ? () => setPreview(false) : testCamera} />
         <ReadinessRow label="UniOrg" ok={reachable} detail={server} />
         <ReadinessRow label="Offline roster" ok={hasRoster} detail={hasRoster ? `${Number(roster.count).toLocaleString()} students · Updated ${updatedAt || "at an unknown time"}` : "Download the student roster for offline lookup."} />
-        <Button secondary label="Refresh roster" icon="sync" onPress={refreshRoster} busy={downloading} disabled={checking} />
+        <Button secondary label="Refresh roster" icon="refresh" onPress={refreshRoster} busy={downloading} disabled={checking} />
         <ReadinessRow label="Saved session" ok={!!session?.id} detail={session?.id ? session.title || session.session_name || `Session #${session.id}` : "Choose an open session while connected to UniOrg."} />
         <ReadinessRow label="Pending uploads" ok={pending === 0} detail={pending == null ? "Checking device queue…" : pending ? `${pending} waiting to sync on this device.` : "Device queue is empty."} />
         <Button label="Check again" onPress={check} busy={checking} disabled={downloading} />

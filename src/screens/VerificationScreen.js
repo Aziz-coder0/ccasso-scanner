@@ -296,7 +296,7 @@ export default function VerificationScreen({ route, navigation }) {
             </View>
           </View>
           <View style={styles.headingRow}>
-            <View style={[styles.modeIcon, !membership && { backgroundColor: colors.amberSoft }]}><Icon name={membership ? "shield" : "file"} size={25} color={membership ? colors.blue : "#b45e00"} /></View>
+            <View style={[styles.modeIcon, !membership && { backgroundColor: colors.amberSoft }]}><Icon name={membership ? "member" : "receipt"} size={25} color={membership ? colors.blue : "#b45e00"} /></View>
             <View style={styles.flex}><Text style={styles.heading}>{label}</Text><Text style={styles.subtitle}>Live verification with UniSystem</Text></View>
           </View>
           <Text style={styles.intro}>{membership ? "Scan the QR on a CCASSO membership card to check its current validity." : "Scan an enrollment fee receipt to check authenticity and the current payment balance."}</Text>
@@ -321,7 +321,7 @@ export default function VerificationScreen({ route, navigation }) {
               {!result && !busy && !loading && canRead && (!permission?.granted || cameraError) && <Button label={cameraError ? "Try camera again" : permission?.canAskAgain === false ? "Open camera settings" : "Allow camera"} onPress={allowCamera} style={styles.permissionButton} />}
             </View>}
             {cameraActive && permission?.granted && !cameraError && <View pointerEvents="none" style={styles.frameOverlay}><View style={[styles.corner, styles.tl]} /><View style={[styles.corner, styles.tr]} /><View style={[styles.corner, styles.bl]} /><View style={[styles.corner, styles.br]} /><Text style={styles.cameraLabel}>{membership ? "MEMBERSHIP CARD · UM1" : "ENROLLMENT RECEIPT · UE1"}</Text></View>}
-            {cameraActive && permission?.granted && !cameraError && <TouchableOpacity testID="verification-torch" accessibilityRole="button" accessibilityLabel={torch ? "Turn flash off" : "Turn flash on"} accessibilityState={{ selected: torch }} style={[styles.torch, torch && { backgroundColor: colors.blue }]} onPress={() => setTorch((value) => !value)}><Icon name="flash" color="white" size={22} /></TouchableOpacity>}
+            {cameraActive && permission?.granted && !cameraError && <TouchableOpacity testID="verification-torch" accessibilityRole="button" accessibilityLabel={torch ? "Turn flash off" : "Turn flash on"} accessibilityState={{ selected: torch }} style={[styles.torch, torch && { backgroundColor: colors.blue }]} onPress={() => setTorch((value) => !value)}><Icon name={torch ? "flashOff" : "flash"} color="white" size={22} /></TouchableOpacity>}
           </View>
           <Text style={styles.scanPrompt}>{busy ? "Live server check in progress" : membership ? "Use the QR printed on the membership card" : `Receipt check${academicYear ? ` · A.Y. ${academicYear}` : " · academic year required"}`}</Text>
 
@@ -334,7 +334,7 @@ export default function VerificationScreen({ route, navigation }) {
             {!!checked && <Text style={styles.checkedAt}>Checked by UniSystem · {checked}</Text>}
           </View>}
 
-          {(!armed || result) && <View testID="verification-scan-again"><Button label="Scan again" icon="sync" onPress={scanAgain} busy={busy} style={styles.action} /></View>}
+          {(!armed || result) && <View testID="verification-scan-again"><Button label="Scan again" icon="scan" onPress={scanAgain} busy={busy} style={styles.action} /></View>}
           <TouchableOpacity testID="verification-manual-toggle" accessibilityRole="button" accessibilityLabel={manualOpen ? "Close QR entry" : "Paste QR payload"} accessibilityState={{ expanded: manualOpen, disabled: busy || loading }} disabled={busy || loading} style={[styles.manualToggle, (busy || loading) && ui.disabled]} onPress={() => { reset(); setManualOpen((value) => !value); setManual(""); }}><Icon name={manualOpen ? "close" : "keyboard"} size={21} color={colors.blue} /><Text style={styles.manualToggleText}>{manualOpen ? "Close QR entry" : "Paste QR payload"}</Text></TouchableOpacity>
           {manualOpen && <View style={styles.manualCard}>
             <Text style={styles.fieldLabel}>Complete {membership ? "membership card" : "enrollment receipt"} QR payload</Text>

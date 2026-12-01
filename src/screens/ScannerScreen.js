@@ -7,12 +7,6 @@ import { CameraView, useCameraPermissions } from "expo-camera";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { StackActions, useIsFocused } from "@react-navigation/native";
 import { Button, ConnectionBadge, Icon, IconButton, MetricStrip, colors, createStyles, ui } from "../components/ScannerUI";
-import {
-  Lineicons,
-  ArrowLeftStroke, Bolt2Stroke, RefreshCircle1ClockwiseStroke,
-  FileMultipleStroke, MenuHamburger1Stroke, MenuMeatballs1Stroke,
-  Download1Stroke,
-} from "../components/Lineicons";
 import NetInfo from "@react-native-community/netinfo";
 import { activateKeepAwakeAsync, deactivateKeepAwake } from "expo-keep-awake";
 import { loadConfig, saveLastSync, loadLastSync, loadQuietMode, saveQuietMode, loadFastMode, saveFastMode, loadContinuousMode, saveContinuousMode, loadForceOffline, saveForceOffline, loadSessionPin, saveSessionPin, loadQrPattern, loadCooldownMs } from "../db/storage";
@@ -688,7 +682,7 @@ export default function ScannerScreen({ route, navigation }) {
             />
           )) : (
             <View style={styles.cameraFallback}>
-              <Icon name="calendar" size={35} color="white" />
+              <Icon name="camera" size={35} color="white" />
               <Text style={styles.cameraFallbackTitle}>{cameraError ? "Camera unavailable" : "Camera access needed"}</Text>
               <Text style={styles.cameraFallbackText}>{cameraError || "Allow camera access to scan student QR codes."}</Text>
               <Button label={cameraError ? "Try camera again" : "Allow camera"} onPress={() => { setCameraError(""); requestPermission(); }} />
@@ -699,19 +693,19 @@ export default function ScannerScreen({ route, navigation }) {
             <View style={[styles.corner, styles.bl, { borderColor: frameColor }]} /><View style={[styles.corner, styles.br, { borderColor: frameColor }]} />
             <View style={styles.scanLine} />
           </View>}
-          <TouchableOpacity accessibilityRole="button" accessibilityLabel={torch ? "Turn flash off" : "Turn flash on"} onPress={() => setTorch(!torch)} style={styles.cameraFlash}><Icon name="flash" color="white" size={23} /></TouchableOpacity>
+          <TouchableOpacity accessibilityRole="button" accessibilityLabel={torch ? "Turn flash off" : "Turn flash on"} accessibilityState={{ selected: torch }} onPress={() => setTorch(!torch)} style={styles.cameraFlash}><Icon name={torch ? "flashOff" : "flash"} color="white" size={23} /></TouchableOpacity>
           {(processing || syncing) && <View style={styles.activityChip}><ActivityIndicator color="white" size="small" /><Text style={styles.activityText}>{processing ? (forceOffline || !online ? "Saving scan…" : "Verifying with UniOrg…") : "Syncing queue…"}</Text></View>}
           {sessionClosed && <View style={styles.lockOverlay}><Icon name="shield" color="white" size={36} /><Text style={styles.lockTitle}>Scanning locked</Text><Button label="Back to sessions" onPress={() => navigation.goBack()} /></View>}
         </View>
         <Text style={styles.scanPrompt}>Align QR code inside the frame</Text>
         <TouchableOpacity style={[styles.resultCard, resultTone === "success" ? styles.resultSuccess : resultTone === "error" ? styles.resultError : resultTone === "pending" ? styles.resultPending : styles.resultReady]} accessibilityLiveRegion="polite" accessibilityRole="button" accessibilityLabel={`${resultLabel}. Open scan history`} onPress={() => navigation.navigate("History", { sessionId: session?.id })}>
-          <View style={[styles.resultIcon, { backgroundColor: resultColor }]}><Icon name={resultTone === "error" ? "close" : resultTone === "pending" ? "clock" : resultTone === "ready" ? "calendar" : "check"} size={26} color="white" strokeWidth={2.3} /></View>
+          <View style={[styles.resultIcon, { backgroundColor: resultColor }]}><Icon name={resultTone === "error" ? "close" : resultTone === "pending" ? "clock" : resultTone === "ready" ? "scan" : "check"} size={26} color="white" /></View>
           <View style={styles.resultCopy}><Text style={[styles.resultLabel, { color: resultColor }]}>{resultLabel}</Text>{!!result && <Text style={styles.resultName} numberOfLines={2}>{result.title}</Text>}<Text style={[styles.resultDetail, resultTone === "success" && { color: "#287662" }]} numberOfLines={2}>{resultDetail}</Text></View>
           <Icon name="chevron" size={17} color={resultColor} />
         </TouchableOpacity>
         <Button secondary icon="keyboard" label="Enter student number" onPress={() => setManualOpen(true)} disabled={sessionClosed || processing} style={styles.manualButton} />
         <View style={styles.toolbar}>
-          <TouchableOpacity style={[styles.toolBtn, torch && styles.toolOn]} accessibilityRole="button" onPress={() => setTorch(!torch)}><Icon name="flash" size={21} color={torch ? colors.blue : colors.navy} /><Text style={styles.toolText}>{torch ? "Flash on" : "Flash"}</Text></TouchableOpacity>
+          <TouchableOpacity style={[styles.toolBtn, torch && styles.toolOn]} accessibilityRole="button" accessibilityLabel={torch ? "Turn flash off" : "Turn flash on"} accessibilityState={{ selected: torch }} onPress={() => setTorch(!torch)}><Icon name={torch ? "flashOff" : "flash"} size={21} color={torch ? colors.blue : colors.navy} /><Text style={styles.toolText}>{torch ? "Flash on" : "Flash"}</Text></TouchableOpacity>
           <TouchableOpacity style={styles.toolBtn} accessibilityRole="button" onPress={() => tryAutoSync(null, { silent: false })} disabled={syncing}>{syncing ? <ActivityIndicator color={colors.blue} /> : <Icon name="sync" size={21} />}<Text style={styles.toolText}>Sync</Text></TouchableOpacity>
           <TouchableOpacity style={styles.toolBtn} accessibilityRole="button" onPress={() => setMenuOpen(true)}><Icon name="more" size={21} /><Text style={styles.toolText}>More</Text></TouchableOpacity>
         </View>
@@ -819,7 +813,7 @@ export default function ScannerScreen({ route, navigation }) {
                 {rosterDownloading ? (
                   <ActivityIndicator size="small" color={colors.blue} />
                 ) : (
-                  <Lineicons icon={Download1Stroke} size={18} color={colors.blue} strokeWidth={2} />
+                  <Icon name="download" size={18} color={colors.blue} />
                 )}
                 <Text style={styles.menuItemText}>{rosterDownloading ? "Downloading roster…" : "Download roster now"}</Text>
               </View>
@@ -875,7 +869,7 @@ export default function ScannerScreen({ route, navigation }) {
           <View style={styles.endGrid}>{[{ label: "Present", value: stats.present }, { label: "Late", value: stats.late }, { label: "Marked", value: stats.marked }, { label: "Pending", value: pending }].map((item) => <View style={styles.endCard} key={item.label}><Text style={[styles.endNum, item.label === "Pending" && { color: colors.orange }]}>{item.value}</Text><Text style={styles.endLabel}>{item.label}</Text></View>)}</View>
           <Text style={styles.modalDescription}>{online && !forceOffline ? "Confirmed totals include all gates in this session." : "Showing last downloaded session totals. Pending scans await verification."}</Text>
           <Text style={styles.modalDescription}>{rosterCount.toLocaleString()} students in offline roster</Text>
-          <Button icon="upload" label="Export attendance records" onPress={doExport} style={{ marginTop: 20 }} />
+          <Button icon="download" label="Export attendance records" onPress={doExport} style={{ marginTop: 20 }} />
           <Button secondary label="Close summary" onPress={() => setEndOpen(false)} style={{ marginTop: 10 }} />
         </ScrollView></SafeAreaView>
       </Modal>

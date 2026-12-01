@@ -1,6 +1,7 @@
 import React from "react";
 import { ActivityIndicator, StyleSheet, Text, TouchableOpacity, View } from "react-native";
-import Svg, { Circle, Path, Rect } from "react-native-svg";
+import Svg, { Circle, Ellipse, Line, Path, Polygon, Polyline, Rect } from "react-native-svg";
+import { iconNodes } from "./iconNodes";
 
 export const colors = {
   background: "#f9fcff", surface: "#ffffff", navy: "#071638", muted: "#49617f",
@@ -16,42 +17,20 @@ export function createStyles(definitions) {
   ])));
 }
 
-// Small, code-native UI glyphs keep the Expo Go bundle light.
-const paths = {
-  back: "M19 12H5m6-6-6 6 6 6",
-  arrow: "M5 12h14m-6-6 6 6-6 6",
-  chevron: "m9 6 6 6-6 6",
-  down: "m6 9 6 6 6-6",
-  sync: "M20 7v5h-5M4 17v-5h5M19.4 8a8 8 0 0 0-13.7-2L4 8m16 8-1.7 2A8 8 0 0 1 4.6 16",
-  check: "m6 12 4 4 8-8",
-  flash: "m13 2-8 12h6l-1 8 9-12h-6l1-8Z",
-  upload: "M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5",
-  cloudUpload: "M6 18a4 4 0 0 1-1-7.9A7 7 0 0 1 18.7 8a5 5 0 0 1 .3 10M12 21V10m-4 4 4-4 4 4",
-  warning: "m10.3 4-8 14a2 2 0 0 0 1.7 3h16a2 2 0 0 0 1.7-3l-8-14a2 2 0 0 0-3.4 0ZM12 9v4m0 4v.1",
-  close: "m6 6 12 12M6 18 18 6",
-  shield: "m12 2 8 3v6c0 5-4 8-8 11-4-3-8-6-8-11V5l8-3Zm-4 10 3 3 5-6",
-  file: "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm0 0v6h6M8 12h8m-8 4h8",
-  scan: "M8 3H4a1 1 0 0 0-1 1v4m13-5h4a1 1 0 0 1 1 1v4M3 16v4a1 1 0 0 0 1 1h4m8 0h4a1 1 0 0 0 1-1v-4M7 12h10M8 7h1v2H7V7h1Zm8 0h1v2h-2V7h1ZM8 15h1v2H7v-2h1Zm7 0h2v2",
-  pin: "M19 9c0 5-7 12-7 12S5 14 5 9a7 7 0 0 1 14 0Z",
-};
+const shapes = { circle: Circle, ellipse: Ellipse, line: Line, path: Path, polygon: Polygon, polyline: Polyline, rect: Rect };
 
-export function Icon({ name, size = 22, color = colors.navy, strokeWidth = 1.8, filled = false }) {
+export function Icon({ name, size = 22, color = colors.navy, strokeWidth = 2 }) {
   return (
-    <Svg width={size} height={size} viewBox="0 0 24 24" aria-hidden={true}>
-      {paths[name] && <Path d={paths[name]} fill={filled ? color : "none"} stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" />}
-      {name === "clock" && <><Circle cx="12" cy="12" r="9" fill="none" stroke={color} strokeWidth={strokeWidth} /><Path d="M12 6v6l4 3" fill="none" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" /></>}
-      {name === "info" && <><Circle cx="12" cy="12" r="10" fill={color} /><Path d="M12 11v6m0-10v.2" stroke="white" strokeWidth="2" strokeLinecap="round" /></>}
-      {name === "pin" && <Circle cx="12" cy="9" r="2" fill="none" stroke={color} strokeWidth={strokeWidth} />}
-      {name === "calendar" && <><Rect x="4" y="5" width="16" height="16" rx="2" fill={filled ? color : "none"} stroke={color} strokeWidth={strokeWidth} /><Path d="M8 3v4m8-4v4M4 10h16" stroke={filled ? colors.background : color} strokeWidth={strokeWidth} strokeLinecap="round" /><Path d="M8 14h2m4 0h2m-8 4h2" stroke={filled ? colors.background : color} strokeWidth="2" /></>}
-      {name === "keyboard" && <><Rect x="2" y="5" width="20" height="14" rx="2" fill="none" stroke={color} strokeWidth={strokeWidth} /><Path d="M5 9h1m3 0h1m3 0h1m3 0h1M5 12h1m3 0h1m3 0h1m3 0h1M7 16h10" stroke={color} strokeWidth="2" strokeLinecap="round" /></>}
-      {name === "more" && <>{[5, 12, 19].map((cx) => <Circle key={cx} cx={cx} cy="12" r="1.7" fill={color} />)}</>}
-      {name === "settings" && <><Path d="m10 2-1 3-3-1-2 3 2 2-1 3-3 1 1 4 3 .2 2 2-.7 3 4 1 1-3 3-1 2 2 3-3-2-2 1-3 3-1-1-4-3-.2-2-2 .7-3-4-1Z" fill="none" stroke={color} strokeWidth="1.5" strokeLinejoin="round" /><Circle cx="12" cy="12" r="3" fill="none" stroke={color} strokeWidth="1.7" /></>}
+    <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" accessible={false} aria-hidden={true}>
+      {iconNodes[name]?.map(([shape, attributes], index) =>
+        React.createElement(shapes[shape], { ...attributes, key: index })
+      )}
     </Svg>
   );
 }
 
 export function IconButton({ name, label, onPress, disabled, color = colors.muted }) {
-  return <TouchableOpacity accessibilityRole="button" accessibilityLabel={label} onPress={onPress} disabled={disabled} style={[ui.iconButton, disabled && ui.disabled]}><Icon name={name} color={color} /></TouchableOpacity>;
+  return <TouchableOpacity accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled: !!disabled }} onPress={onPress} disabled={disabled} style={[ui.iconButton, disabled && ui.disabled]}><Icon name={name} color={color} /></TouchableOpacity>;
 }
 
 export function Brand() {
@@ -75,9 +54,9 @@ export function Button({ label, icon, iconEnd, onPress, busy = false, disabled =
 }
 
 export function BottomNav({ navigation, active, pending = 0, disabled = false }) {
-  return <View style={ui.nav}>{[{ route: "Modes", label: "Home", icon: "scan" }, { route: "Sessions", label: "Attendance", icon: "calendar" }, { route: "Queue", label: "Sync", icon: "sync" }, { route: "Setup", label: "Setup", icon: "settings" }].map((item) => {
+  return <View style={ui.nav}>{[{ route: "Modes", label: "Home", icon: "home" }, { route: "Sessions", label: "Attendance", icon: "calendar" }, { route: "Queue", label: "Sync", icon: "sync" }, { route: "Setup", label: "Setup", icon: "settings" }].map((item) => {
     const selected = active === item.route;
-    return <TouchableOpacity key={item.route} testID={`nav-${item.route.toLowerCase()}`} accessibilityRole="tab" accessibilityLabel={item.route === "Modes" ? "Home, choose scanner mode" : item.label} accessibilityState={{ selected, disabled }} onPress={() => { if (!selected) navigation.navigate(item.route, undefined, { pop: true }); }} disabled={disabled} style={ui.navItem}><View><Icon name={item.icon} color={selected ? colors.blue : colors.muted} filled={selected && item.icon === "calendar"} />{item.route === "Queue" && pending > 0 && <View style={ui.navBadge}><Text style={ui.navBadgeText}>{pending > 99 ? "99+" : pending}</Text></View>}</View><Text style={[ui.navLabel, selected && { color: colors.blue }]}>{item.label}</Text></TouchableOpacity>;
+    return <TouchableOpacity key={item.route} testID={`nav-${item.route.toLowerCase()}`} accessibilityRole="tab" accessibilityLabel={item.route === "Modes" ? "Home, choose scanner mode" : item.label} accessibilityState={{ selected, disabled }} onPress={() => { if (!selected) navigation.navigate(item.route, undefined, { pop: true }); }} disabled={disabled} style={ui.navItem}><View><Icon name={item.icon} color={selected ? colors.blue : colors.muted} />{item.route === "Queue" && pending > 0 && <View style={ui.navBadge}><Text style={ui.navBadgeText}>{pending > 99 ? "99+" : pending}</Text></View>}</View><Text style={[ui.navLabel, selected && { color: colors.blue }]}>{item.label}</Text></TouchableOpacity>;
   })}</View>;
 }
 
@@ -99,7 +78,7 @@ export const ui = createStyles({
   screenTitle: { color: colors.navy, fontSize: 16, fontWeight: "700", flex: 1, marginLeft: 7 },
   heading: { color: colors.navy, fontSize: 28, fontWeight: "800", letterSpacing: -0.7 },
   body: { color: colors.muted, fontSize: 14, lineHeight: 21 },
-  iconButton: { width: 42, height: 44, justifyContent: "center", alignItems: "center" },
+  iconButton: { width: 44, height: 44, justifyContent: "center", alignItems: "center" },
   brand: { color: "#07388b", fontSize: 23, fontWeight: "900", letterSpacing: -0.7 },
   brandSub: { color: "#7992b0", fontSize: 9, letterSpacing: 5, fontWeight: "600", marginTop: 1 },
   connection: { flexDirection: "row", alignItems: "center", gap: 6, backgroundColor: "#e2fbe7", paddingHorizontal: 10, paddingVertical: 6, borderRadius: 20 },

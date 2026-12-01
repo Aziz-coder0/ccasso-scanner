@@ -2,7 +2,7 @@
   "expo": {
     "name": "CCASSO Scanner",
     "slug": "ccasso-scanner",
-    "version": "2.3.0",
+    "version": "2.3.1",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "icon": "./assets/icon-square.png",
@@ -13,7 +13,7 @@
     },
     "android": {
       "package": "org.ccasso.kioskscanner",
-      "versionCode": 6,
+      "versionCode": 7,
       "allowBackup": false,
       "permissions": [
         "CAMERA",
@@ -25,14 +25,14 @@
       ],
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon-square.png",
-        "backgroundColor": "#f9fcff"
+        "backgroundColor": "#ffffff"
       },
       "icon": "./assets/icon-square.png"
     },
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "org.ccasso.kioskscanner",
-      "buildNumber": "2.3.0",
+      "buildNumber": "2.3.1",
       "infoPlist": {
         "NSCameraUsageDescription": "Camera is used to scan attendance QR codes, membership cards, and Enrollment Fee receipts."
       }

@@ -200,7 +200,7 @@ export default function QueueScreen({ navigation }) {
         <View style={ui.headerRow}>
           <IconButton name="back" label="Back to sessions" onPress={() => navigation.navigate("Sessions")} disabled={busy} />
           <Text style={ui.screenTitle}>Sync Center</Text>
-          <IconButton name="sync" label="Refresh sync center" onPress={refresh} disabled={busy || loading} />
+          <IconButton name="refresh" label="Refresh sync center" onPress={refresh} disabled={busy || loading} />
           <IconButton name="more" label="More sync actions" onPress={() => setMenuOpen(true)} disabled={busy} />
         </View>
         <Text style={styles.heading}>Keep attendance in sync</Text>
@@ -224,7 +224,7 @@ export default function QueueScreen({ navigation }) {
         refreshControl={<RefreshControl refreshing={loading} onRefresh={refresh} tintColor={colors.blue} colors={[colors.blue]} />}
         contentContainerStyle={styles.list}
         ListEmptyComponent={<View style={styles.empty}><Icon name={tab === "failed" ? "shield" : "check"} size={34} color={colors.green} /><Text style={styles.emptyTitle}>{tab === "failed" ? "No scan needs review" : "Everything is synced"}</Text><Text style={styles.emptyText}>{tab === "failed" ? "Rejected scans appear here with a clear reason." : "Offline scans are uploaded when a connection is available."}</Text></View>}
-        ListFooterComponent={rows.length > 3 ? <TouchableOpacity accessibilityRole="button" onPress={() => setExpanded(!expanded)} style={styles.showMore}><Icon name="down" size={16} color={colors.muted} /><Text style={styles.showMoreText}>{expanded ? "Show fewer scans" : `${rows.length - 3} more ${tab === "failed" ? (rows.length === 4 ? "scan to review" : "scans to review") : (rows.length === 4 ? "pending scan" : "pending scans")}`}</Text></TouchableOpacity> : null}
+        ListFooterComponent={rows.length > 3 ? <TouchableOpacity accessibilityRole="button" accessibilityState={{ expanded }} onPress={() => setExpanded(!expanded)} style={styles.showMore}><Icon name={expanded ? "up" : "down"} size={16} color={colors.muted} /><Text style={styles.showMoreText}>{expanded ? "Show fewer scans" : `${rows.length - 3} more ${tab === "failed" ? (rows.length === 4 ? "scan to review" : "scans to review") : (rows.length === 4 ? "pending scan" : "pending scans")}`}</Text></TouchableOpacity> : null}
         renderItem={({ item }) => (
           <TouchableOpacity style={styles.row} accessibilityRole="button" accessibilityLabel={`View scan ${item.student_code}`} onPress={() => { setSelectedScan({ ...item, needsReview: tab === "failed" }); setDetailOpen(true); }}>
             <View style={[styles.rowIcon, tab === "failed" && styles.reviewIcon]}><Icon name={tab === "failed" ? "warning" : "clock"} size={25} color={tab === "failed" ? colors.red : colors.muted} /></View>
@@ -236,7 +236,7 @@ export default function QueueScreen({ navigation }) {
       />
       <View style={styles.actions}>
         <Button label={tab === "failed" ? "Retry reviewed scans" : "Sync all pending"} icon="sync" onPress={() => runSync(tab === "failed")} busy={busy} disabled={!rows.length} />
-        <Button secondary label="Export records" icon="upload" onPress={exportQueue} disabled={busy} style={styles.export} />
+        <Button secondary label="Export records" icon="download" onPress={exportQueue} disabled={busy} style={styles.export} />
         <Text style={styles.lastSync}>{lastSync ? `Last synced at ${localTime(lastSync)}` : "No scans synced from this device yet"}</Text>
       </View>
       <BottomNav navigation={navigation} active="Queue" pending={items.length} disabled={busy} />

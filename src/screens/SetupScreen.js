@@ -73,7 +73,7 @@ export default function SetupScreen({ navigation }) {
           <View style={styles.brandRow}><Brand /><View style={styles.setupPill}><Text style={styles.setupPillText}>Device setup</Text></View></View>
           <Text style={ui.heading}>Connect this device</Text>
           <Text style={[ui.body, styles.subtitle]}>Connect to UniOrg for attendance, membership and enrollment fee verification.</Text>
-          <View style={styles.trustRow}><View style={styles.trustItem}><Icon name="shield" color={colors.green} size={17} /><Text style={styles.trustText}>One device token</Text></View><View style={styles.trustItem}><Icon name="cloudUpload" color={colors.blue} size={17} /><Text style={styles.trustText}>Offline attendance</Text></View></View>
+          <View style={styles.trustRow}><View style={styles.trustItem}><Icon name="shield" color={colors.green} size={17} /><Text style={styles.trustText}>One device token</Text></View><View style={styles.trustItem}><Icon name="clock" color={colors.blue} size={17} /><Text style={styles.trustText}>Offline attendance</Text></View></View>
           <View style={styles.card}>
             <Text style={styles.sectionTitle}>UniOrg connection</Text><Text style={styles.sectionSub}>Use the Scanner API token generated in the Admin Panel. This device reuses the same saved token for all three scanner modes.</Text>
             <Text style={styles.label}>Server URL</Text>
@@ -91,7 +91,7 @@ export default function SetupScreen({ navigation }) {
             <Text style={styles.label}>Operator name</Text><TextInput accessibilityLabel="Operator name" style={styles.input} placeholder="Assigned officer" placeholderTextColor="#7d8fa3" value={operatorName} onChangeText={setOperatorName} editable={!busy} />
           </View>
           <View style={styles.card}>
-            <TouchableOpacity accessibilityRole="button" accessibilityState={{ expanded: advanced }} style={styles.advancedToggle} onPress={() => setAdvanced(!advanced)}><Text style={styles.sectionTitle}>Attendance controls</Text><Icon name={advanced ? "down" : "chevron"} size={18} color={colors.muted} /></TouchableOpacity>
+            <TouchableOpacity accessibilityRole="button" accessibilityState={{ expanded: advanced }} style={styles.advancedToggle} onPress={() => setAdvanced(!advanced)}><Text style={styles.sectionTitle}>Attendance controls</Text><Icon name={advanced ? "up" : "down"} size={18} color={colors.muted} /></TouchableOpacity>
             {advanced && <><Text style={styles.label}>Session lock PIN</Text><TextInput accessibilityLabel="Session lock PIN" style={styles.input} keyboardType="number-pad" secureTextEntry placeholder="Optional PIN" placeholderTextColor="#7d8fa3" value={sessionPin} onChangeText={setSessionPin} editable={!busy} /><Text style={styles.label}>QR whitelist pattern</Text><TextInput accessibilityLabel="QR whitelist pattern" style={styles.input} autoCapitalize="none" placeholder="Optional regular expression" placeholderTextColor="#7d8fa3" value={qrPattern} onChangeText={setQrPattern} editable={!busy} /></>}
           </View>
           <Button label="Verify & continue" iconEnd="arrow" onPress={onSave} busy={busy} style={styles.continueButton} />
